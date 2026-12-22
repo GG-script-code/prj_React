@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>NYT News Reader — Presentazione del progetto</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:19px/1.45 'Helvetica Neue',Arial,sans-serif;color:#121212;-webkit-print-color-adjust:exact}
+.s{width:1280px;height:720px;padding:48px 64px 44px;page-break-after:always;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:22px}
+.s:last-child{page-break-after:auto}
+h1,h2{font-family:Georgia,serif;line-height:1.15}
+h1{font-size:62px}h2{font-size:36px;border-bottom:4px double #121212;padding-bottom:12px}
+h3{font-size:20px;margin-bottom:4px}
+a{color:#121212}
+.n{position:absolute;right:64px;bottom:16px;font-size:13px;color:#666}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+img{border:1px solid #ccc;display:block;width:100%}
+figcaption{font-size:16px;color:#444;margin-top:8px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid #ddd}
+ul{padding-left:22px}li{margin-bottom:9px}
+code{font:.88em Consolas,monospace;background:#f3f3f3;padding:1px 5px}
+.note{background:#f6f6f6;border-top:3px solid #c8102e;padding:14px 18px}
+.muted{color:#555}
+.flow{display:flex;align-items:stretch;gap:10px}.flow div{flex:1;border:1.5px solid #121212;padding:12px;font-size:17px}.flow b{display:block}.flow i{align-self:center;font-style:normal;font-size:24px}
+</style></head><body>
+
+<section class="s" style="justify-content:center"><div class="c2" style="flex:none;align-items:center;grid-template-columns:1fr 1.1fr">
+<div><h1>NYT News Reader</h1><p style="font-size:24px;margin:20px 0 28px">Una reinterpretazione in React della home del New York Times, con notizie reali.</p>
+<p><b>Progetto React</b><br>Full Stack Development e AI, start2impact<br>Giuseppe (GG-script-code)</p>
+<p style="margin-top:24px"><b>Codice:</b> <a href="https://github.com/GG-script-code/prj_React">github.com/GG-script-code/prj_React</a><br><b>Sito:</b> <a href="https://nyt-news-reader-react.netlify.app/">nyt-news-reader-react.netlify.app</a></p></div>
+<img src="img/home-desktop.jpg" alt="Home dell'applicazione su desktop"></div></section>
+
+<section class="s"><h2>Obiettivo e requisiti</h2>
+<p>Offrire un'esperienza fluida per leggere le notizie del New York Times, replicando la struttura della sua home attraverso l'API ufficiale.</p>
+<table><tr><th style="width:36%">Requisito del brief</th><th>Come è stato realizzato</th></tr>
+<tr><td>Replica della home</td><td>Data e testata, notizia principale, colonna laterale, card, "Altre notizie", "I più letti"</td></tr>
+<tr><td>Notizie dall'API nella home</td><td>Top Stories e Most Popular del New York Times</td></tr>
+<tr><td>UI e UX semplice</td><td>Un menu, una ricerca, messaggi chiari durante attese ed errori</td></tr>
+<tr><td>Struttura organizzata</td><td>Cartelle separate per pagine, componenti, stato e chiamate API</td></tr>
+<tr><td>Design responsive</td><td>Una, due o tre colonne in base allo schermo</td></tr>
+<tr><td>Bonus: tecnologie del corso</td><td>React Router, Axios, React Hooks e Context API</td></tr></table>
+<p class="muted">Aggiunte rispetto alla home: pagine di sezione e ricerca degli articoli.</p></section>
+
+<section class="s"><h2>Struttura della pagina: prototipo ricostruito</h2>
+<img src="../prototipo-ricostruito.svg" alt="Schema della home su desktop e mobile" style="width:850px;align-self:center;border:0">
+<p class="note"><b>Nota:</b> questo schema è stato ricostruito a posteriori, partendo dall'applicazione finita. Non è un prototipo disegnato prima dello sviluppo.</p></section>
+
+<section class="s"><h2>La home</h2><div class="c2" style="align-items:start">
+<figure><img src="img/home-desktop.jpg" alt="Parte alta della home"><figcaption>La notizia principale occupa due terzi della larghezza; quattro notizie laterali la affiancano.</figcaption></figure>
+<figure><img src="img/home-bottom.jpg" alt="Parte bassa della home"><figcaption>In basso: altre notizie e la classifica dei cinque articoli più letti della settimana.</figcaption></figure></div>
+<p>La dimensione dei titoli comunica l'importanza delle notizie, come in un quotidiano. Ogni titolo apre l'articolo originale in una nuova scheda.</p></section>
+
+<section class="s"><h2>Sezioni, ricerca e messaggi</h2><div class="c3">
+<figure><img src="img/section.jpg" alt="Sezione Science"><figcaption><b>Sezioni.</b> World, Technology, Science e Arts hanno ciascuna un proprio indirizzo.</figcaption></figure>
+<figure><img src="img/search.jpg" alt="Ricerca della parola climate"><figcaption><b>Ricerca.</b> I risultati usano le stesse card della home.</figcaption></figure>
+<figure><img src="img/error.jpg" alt="Messaggio di errore con pulsante Riprova"><figcaption><b>Errori.</b> L'utente capisce cosa succede e può riprovare.</figcaption></figure></div>
+<div class="note"><b>Quattro stati gestiti:</b> caricamento, errore, nessun risultato, successo. Durante l'attesa compare una sagoma grigia della pagina, così si intuisce subito dove appariranno le notizie.</div></section>
+
+<section class="s"><h2>Design responsive</h2><div style="display:flex;gap:32px;align-items:flex-start;flex:1;min-height:0">
+<figure style="width:560px"><img src="img/home-desktop.jpg" alt="Desktop"><figcaption>Desktop, 1280 px</figcaption></figure>
+<figure style="width:300px"><img src="img/home-tablet.jpg" alt="Tablet"><figcaption>Tablet, 800 px</figcaption></figure>
+<figure style="width:200px"><img src="img/home-mobile.jpg" alt="Telefono"><figcaption>Telefono, 375 px</figcaption></figure></div>
+<p>CSS Grid usa 12 colonne su desktop. Sotto 1024 px la notizia principale occupa tutta la larghezza; sotto 768 px tutto passa in una colonna. La home non richiede scorrimento orizzontale a 800 e 375 px.</p></section>
+
+<section class="s"><h2>Architettura</h2>
+<div class="flow"><div><b>Pagina</b>chiede una sezione, per esempio Science</div><i>→</i><div><b>NewsContext</b>segnala il caricamento e avvia la richiesta</div><i>→</i><div><b>nytApi</b>usa Axios e la cache</div><i>→</i><div><b>API del NYT</b>restituisce gli articoli</div></div>
+<p>La risposta torna a <code>NewsContext</code>, che aggiorna lo stato. React ridisegna la pagina con i nuovi articoli.</p>
+<table><tr><th style="width:20%">Cartella</th><th>Responsabilità</th></tr>
+<tr><td><code>pages</code></td><td>Home, sezione e ricerca</td></tr>
+<tr><td><code>components</code></td><td>Parti riutilizzabili: <code>ArticleCard</code>, <code>NewsGrid</code>, <code>MostPopular</code>, <code>Loader</code>…</td></tr>
+<tr><td><code>context</code></td><td>Stato condiviso: sezione, articoli, caricamento, errore</td></tr>
+<tr><td><code>services</code></td><td>Tutte le chiamate all'API, in un solo file</td></tr>
+<tr><td><code>hooks</code>, <code>utils</code></td><td>Titolo della scheda; date, testi, immagini e conversione degli articoli</td></tr></table>
+<p class="muted">La ricerca e "I più letti" tengono i dati nel proprio componente, perché nessun altro ne ha bisogno.</p></section>
+
+<section class="s"><h2>Integrazione con l'API</h2>
+<table><tr><th>Servizio</th><th>Indirizzo</th><th>Uso</th></tr>
+<tr><td>Top Stories</td><td><code>/topstories/v2/{section}.json</code></td><td>Home e sezioni</td></tr>
+<tr><td>Most Popular</td><td><code>/mostpopular/v2/viewed/7.json</code></td><td>I più letti</td></tr>
+<tr><td>Article Search</td><td><code>/search/v2/articlesearch.json</code></td><td>Ricerca</td></tr></table>
+<div class="c2"><div><h3>Due formati, una sola card</h3><p>La ricerca usa nomi diversi da Top Stories. Una funzione converte i risultati prima di mostrarli:</p>
+<table style="margin-top:6px"><tr><td><code>headline.main</code></td><td><code>title</code></td></tr><tr><td><code>web_url</code></td><td><code>url</code></td></tr><tr><td><code>byline.original</code></td><td><code>byline</code></td></tr></table></div>
+<div><h3>Dati reali, casi reali</h3><ul><li>Alcuni elementi di Top Stories sono promozioni senza titolo o link valido: vengono esclusi.</li><li>Se manca l'immagine, la card mostra solo il testo.</li><li>La chiave si legge da <code>.env</code>, che Git ignora.</li></ul></div></div></section>
+
+<section class="s"><h2>Scelte tecniche e motivazioni</h2>
+<table><tr><th style="width:25%">Scelta</th><th style="width:43%">Perché</th><th>Compromesso</th></tr>
+<tr><td><b>Context API</b>, non Redux</td><td>Lo stato condiviso è piccolo: quattro valori e tre azioni</td><td>Con molti stati indipendenti, Redux sarebbe più adatto</td></tr>
+<tr><td><b>Richieste numerate</b></td><td>Se si cambia sezione in fretta, una risposta lenta non sostituisce quella giusta</td><td>La vecchia richiesta termina comunque in background</td></tr>
+<tr><td><b>Cache in memoria</b></td><td>Tornare a una sezione è immediato e si fanno meno chiamate all'API</td><td>Per notizie nuove bisogna ricaricare la pagina</td></tr>
+<tr><td><b>CSS Modules</b></td><td>Gli stili di un componente non modificano gli altri</td><td>Un file CSS in più per componente</td></tr>
+<tr><td><b>"I più letti" facoltativo</b></td><td>Se la richiesta fallisce, il resto della home funziona</td><td>L'utente non vede un avviso</td></tr></table></section>
+
+<section class="s"><h2>Test e verifiche</h2><div class="c2">
+<div><h3>22 test automatici superati</h3><ul style="margin-top:10px"><li><b>Ricerca:</b> invio, risultati, dati mancanti, "Riprova"</li><li><b>Navigazione:</b> clic sulla sezione attiva e cambi rapidi</li><li><b>Home:</b> più letti, anche in caso di errore, ed esclusione delle promozioni</li><li><b>Stato, card e cache</b></li></ul><p class="muted">Le risposte dell'API sono simulate: i test non dipendono dalla rete.</p></div>
+<div><h3>Altre verifiche, 22 dicembre 2026</h3><ul style="margin-top:10px"><li>Installazione da una copia pulita con <code>npm ci</code></li><li>Avvio in sviluppo e build di produzione riusciti</li><li>Nessun errore di lint</li><li>Home, Science e ricerca provate con dati reali</li></ul></div></div>
+<div class="note"><b>Un esempio di problema risolto.</b> Cliccando la sezione già aperta, la pagina restava in caricamento per sempre: il clic segnalava un'attesa, ma non partiva nessuna richiesta. Ora il caricamento inizia solo insieme alla richiesta, e un test controlla che il problema non ritorni.</div></section>
+
+<section class="s"><h2>Limiti e possibili miglioramenti</h2>
+<table><tr><th style="width:50%">Limite attuale</th><th>Miglioramento possibile</th></tr>
+<tr><td>La chiave API è visibile nel browser, perché l'app non ha un server</td><td>Un piccolo backend che custodisca la chiave</td></tr>
+<tr><td>La ricerca mostra solo la prima pagina di risultati</td><td>Un pulsante "Carica altri"</td></tr>
+<tr><td>Le notizie si aggiornano solo ricaricando la pagina</td><td>Una scadenza per la cache</td></tr>
+<tr><td>Gli articoli completi si leggono sul sito del NYT</td><td>Nessuno: l'API usata non fornisce il testo completo</td></tr></table>
+<div class="note" style="font-size:22px"><b>Codice:</b> <a href="https://github.com/GG-script-code/prj_React">https://github.com/GG-script-code/prj_React</a><br><b>Sito:</b> <a href="https://nyt-news-reader-react.netlify.app/">https://nyt-news-reader-react.netlify.app/</a></div>
+<p class="muted">Progetto didattico, non affiliato a The New York Times. Testi e immagini degli articoli © The New York Times Company.</p></section>
+<script>document.querySelectorAll('.s').forEach((s,i,a)=>{const n=document.createElement('div');n.className='n';n.textContent=(i+1)+' / '+a.length;s.append(n)})</script>
+</body></html>

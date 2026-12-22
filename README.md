@@ -4,7 +4,11 @@ Applicazione React che reinterpreta la home page del New York Times con notizie 
 
 > **Progetto d'esame** — Full Stack Development e AI, React. Autore: Giuseppe (GG-script-code).
 
-**Demo:** [nyt-news-reader-react.netlify.app](https://nyt-news-reader-react.netlify.app/)
+- **Codice:** [github.com/GG-script-code/prj_React](https://github.com/GG-script-code/prj_React)
+- **Sito:** [nyt-news-reader-react.netlify.app](https://nyt-news-reader-react.netlify.app/)
+- **Presentazione:** [docs/presentazione.pdf](docs/presentazione.pdf)
+
+![Home dell'applicazione su desktop](docs/presentazione/img/home-desktop.jpg)
 
 ## Funzionalità
 
@@ -45,16 +49,36 @@ npm install
 cp .env.example .env
 ```
 
-Inserisci in `.env` la tua chiave, ottenuta da [developer.nytimes.com](https://developer.nytimes.com/get-started), poi:
+### Configurazione
+
+In `.env`, sostituisci il valore di esempio con la tua chiave, ottenuta da [developer.nytimes.com](https://developer.nytimes.com/get-started):
+
+```text
+VITE_NYT_API_KEY=la_tua_chiave
+```
+
+Per la chiave servono le API Top Stories, Most Popular e Article Search. `.env` è escluso da Git: non va mai pubblicato.
+
+### Comandi
 
 ```bash
 npm run dev      # http://localhost:5173
-npm run test     # test automatici
 npm run lint     # controllo del codice
 npm run build    # build di produzione
+npm run preview  # anteprima della build
 ```
 
-## Struttura
+## Test
+
+```bash
+npm run test
+```
+
+I test verificano ricerca, navigazione, home, stato globale, card e cache. Le risposte dell'API sono simulate, quindi non servono né la rete né la chiave. Si trovano accanto ai file che verificano.
+
+## Architettura
+
+La pagina chiede una sezione a `NewsContext`, che avvia la richiesta tramite `nytApi` e aggiorna lo stato; i componenti mostrano il risultato. Ricerca e "I più letti" tengono i dati nel proprio componente, perché nessun altro li usa.
 
 ```text
 src/
@@ -66,7 +90,7 @@ src/
 └── utils/         # formatters: date, testi, immagini, conversione degli articoli
 ```
 
-I test si trovano accanto ai file che verificano.
+`docs/` contiene la presentazione, la checklist del brief e un prototipo ricostruito a posteriori.
 
 ## API utilizzate
 

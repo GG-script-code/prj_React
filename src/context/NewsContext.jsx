@@ -14,8 +14,6 @@ function newsReducer(state, action) {
   switch (action.type) {
     case 'SET_SECTION':
       return { ...state, section: action.payload, loading: true, error: null };
-    case 'FETCH_START':
-      return { ...state, loading: true, error: null };
     case 'FETCH_SUCCESS':
       return { ...state, articles: action.payload, loading: false, error: null };
     case 'FETCH_ERROR':
@@ -29,11 +27,11 @@ export function NewsProvider({ children }) {
   const [state, dispatch] = useReducer(newsReducer, initialState);
 
   /**
-   * Funzione di fetch riutilizzabile: legge `section` corrente e aggiorna lo stato.
+   * Unico punto che avvia un caricamento: imposta la sezione e recupera gli articoli.
    * Esposta nel Context per consentire retry puliti da qualsiasi componente.
    */
   const fetchSection = useCallback(async (section) => {
-    dispatch({ type: 'FETCH_START' });
+    dispatch({ type: 'SET_SECTION', payload: section });
     try {
       const { data } = await getTopStories(section);
       dispatch({ type: 'FETCH_SUCCESS', payload: data.results || [] });

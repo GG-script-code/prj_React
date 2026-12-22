@@ -17,5 +17,5 @@ Stato al 22 dicembre 2026.
 | Presentazione PDF motivata | 12 pagine | `docs/presentazione.pdf` | Rilettura dell'autore |
 | Link a GitHub e al sito nel PDF | Pagine 1 e 12 | `docs/presentazione.pdf` | — |
 | Codice su GitHub | Repository pubblico | [prj_React](https://github.com/GG-script-code/prj_React) | — |
-| Sito online | Netlify | Sito raggiungibile | Pubblicare la versione aggiornata |
-| Scaricare da GitHub e provare | Prova riuscita da una copia pulita | `npm ci`, test, lint, build e avvio | Ripetere prima della consegna |
+| Sito online | Netlify, aggiornato a ogni push su `main` | Versione finale provata nel browser il 22 dicembre 2026 | — |
+| Scaricare da GitHub e provare | Prova riuscita da una copia pulita | `npm ci`, test, lint, build e avvio | — |

@@ -1,0 +1,10 @@
+.message {
+  margin: 4rem 1rem;
+  text-align: center;
+  color: #666;
+}
+
+.message a {
+  color: #121212;
+  text-decoration: underline;
+}

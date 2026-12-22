@@ -5,6 +5,7 @@ import ArticleCard from '../components/ArticleCard';
 import MostPopular from '../components/MostPopular';
 import Loader from '../components/Loader';
 import ErrorState from '../components/ErrorState';
+import EmptyState from '../components/EmptyState';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import styles from './HomePage.module.css';
 
@@ -21,17 +22,14 @@ export default function HomePage() {
   if (loading) return <Loader />;
   if (error) return <ErrorState message={error} onRetry={() => fetchSection('home')} />;
   if (articles.length === 0) {
-    return (
-      <p style={{ textAlign: 'center', margin: '4rem 0', color: '#666' }}>
-        Nessun articolo disponibile.
-      </p>
-    );
+    return <EmptyState>Nessun articolo disponibile.</EmptyState>;
   }
 
   const moreArticles = articles.slice(GRID_SIZE, GRID_SIZE + 6);
 
   return (
     <>
+      <h2 className="visually-hidden">In primo piano</h2>
       <NewsGrid articles={articles} />
 
       <div className={styles.more}>

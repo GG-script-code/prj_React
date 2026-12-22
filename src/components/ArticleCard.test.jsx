@@ -8,7 +8,7 @@ const mockArticle = {
   byline: 'By Test Author',
   section: 'Technology',
   url: 'https://example.com/article',
-  multimedia: [{ format: 'superJumbo', url: 'images/test.jpg' }],
+  multimedia: [{ format: 'Super Jumbo', url: 'images/test.jpg' }],
 };
 
 describe('ArticleCard', () => {
@@ -40,12 +40,27 @@ describe('ArticleCard', () => {
     const absolute = {
       ...mockArticle,
       multimedia: [
-        { format: 'superJumbo', url: 'https://static01.nyt.com/img.jpg' },
+        { format: 'Super Jumbo', url: 'https://static01.nyt.com/img.jpg' },
       ],
     };
     render(<ArticleCard article={absolute} variant="hero" />);
     const img = document.querySelector('img');
     expect(img).toHaveAttribute('src', 'https://static01.nyt.com/img.jpg');
+  });
+
+  it('usa l\'immagine grande solo per la notizia principale', () => {
+    const article = {
+      ...mockArticle,
+      multimedia: [
+        { format: 'Super Jumbo', url: 'https://static01.nyt.com/2048.jpg' },
+        { format: 'threeByTwoSmallAt2X', url: 'https://static01.nyt.com/600.jpg' },
+      ],
+    };
+    const { rerender } = render(<ArticleCard article={article} variant="hero" />);
+    expect(document.querySelector('img').src).toMatch(/2048/);
+
+    rerender(<ArticleCard article={article} variant="default" />);
+    expect(document.querySelector('img').src).toMatch(/600/);
   });
 
   it('non renderizza immagine se multimedia è assente', () => {

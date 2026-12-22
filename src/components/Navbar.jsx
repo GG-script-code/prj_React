@@ -1,30 +1,27 @@
 import { NavLink } from 'react-router-dom';
+import { SECTIONS } from '../utils/sections';
 import styles from './Navbar.module.css';
 
-const SECTIONS = ['home', 'world', 'technology', 'science', 'arts'];
+const LINKS = [
+  { to: '/', label: 'Home' },
+  ...SECTIONS.map(({ id, label }) => ({ to: `/section/${id}`, label })),
+  { to: '/search', label: 'Cerca' },
+];
 
 export default function Navbar() {
   return (
     <nav className={styles.nav} aria-label="Sezioni">
-      {SECTIONS.map((s) => (
+      {LINKS.map(({ to, label }) => (
         <NavLink
-          key={s}
-          to={s === 'home' ? '/' : `/section/${s}`}
+          key={to}
+          to={to}
           className={({ isActive }) =>
             isActive ? `${styles.link} ${styles.active}` : styles.link
           }
         >
-          {s}
+          {label}
         </NavLink>
       ))}
-      <NavLink
-        to="/search"
-        className={({ isActive }) =>
-          isActive ? `${styles.link} ${styles.active}` : styles.link
-        }
-      >
-        Cerca
-      </NavLink>
     </nav>
   );
 }

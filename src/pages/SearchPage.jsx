@@ -3,9 +3,12 @@ import { searchArticles } from '../services/nytApi';
 import NewsGrid from '../components/NewsGrid';
 import Loader from '../components/Loader';
 import ErrorState from '../components/ErrorState';
+import EmptyState from '../components/EmptyState';
+import PageTitle from '../components/PageTitle';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { normalizeSearchArticle } from '../utils/formatters';
 import { getErrorMessage } from '../utils/errors';
+import styles from './SearchPage.module.css';
 
 export default function SearchPage() {
   useDocumentTitle('Cerca');
@@ -39,44 +42,22 @@ export default function SearchPage() {
   }
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem' }}>
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          display: 'flex',
-          gap: '0.5rem',
-          maxWidth: '600px',
-          margin: '0 auto 3rem',
-        }}
-      >
+    <>
+      <PageTitle>Cerca</PageTitle>
+
+      <form className={styles.form} onSubmit={handleSubmit}>
         <input
           type="search"
           aria-label="Cerca articoli"
+          className={styles.input}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Cerca articoli (es. climate, election...)"
-          style={{
-            flex: 1,
-            padding: '0.75rem 1rem',
-            fontSize: '1rem',
-            border: '1px solid #e2e2e2',
-            fontFamily: 'inherit',
-          }}
+          placeholder="Parola in inglese, es. climate"
         />
         <button
           type="submit"
+          className={styles.button}
           disabled={loading || !query.trim()}
-          style={{
-            background: '#121212',
-            color: '#fff',
-            border: 'none',
-            padding: '0.75rem 1.5rem',
-            fontSize: '0.85rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            cursor: loading || !query.trim() ? 'not-allowed' : 'pointer',
-            opacity: loading || !query.trim() ? 0.5 : 1,
-          }}
         >
           {loading ? 'Cerco…' : 'Cerca'}
         </button>
@@ -89,14 +70,15 @@ export default function SearchPage() {
       )}
 
       {!loading && !error && searchedTerm && results.length === 0 && (
-        <p style={{ textAlign: 'center', color: '#666', margin: '2rem 0' }}>
-          Nessun risultato per “{searchedTerm}”.
-        </p>
+        <EmptyState>Nessun risultato per “{searchedTerm}”.</EmptyState>
       )}
 
       {!loading && !error && results.length > 0 && (
-        <NewsGrid articles={results} />
+        <>
+          <p className={styles.resultsTitle}>Risultati per “{searchedTerm}”</p>
+          <NewsGrid articles={results} />
+        </>
       )}
-    </div>
+    </>
   );
 }

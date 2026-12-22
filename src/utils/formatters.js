@@ -1,11 +1,12 @@
 /**
  * Formatta una data ISO in formato editoriale italiano.
- * Esempio: "2026-11-10T08:30:00Z" → "10 novembre 2026"
+ * Esempio: "2026-11-10T08:30:00Z" → "martedì 10 novembre 2026"
  */
 export function formatDate(isoString) {
   if (!isoString) return '';
   const date = new Date(isoString);
   return date.toLocaleDateString('it-IT', {
+    weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -23,35 +24,20 @@ export function truncate(text, maxLength = 160) {
 }
 
 /**
- * Estrae l'URL completo dell'immagine migliore da un oggetto `multimedia` del NYT.
- * Gestisce sia URL relativi (Top Stories) che URL assoluti (Article Search).
- * Ritorna null se non c'è multimedia.
+ * Restituisce l'URL dell'immagine più adatta, oppure null se non ce ne sono.
+ * La notizia principale usa il formato grande (2048 px); le card quello da
+ * 600 px, molto più leggero. Se il formato manca, si usa la prima immagine.
  */
-export function getBestImage(multimedia) {
+export function getBestImage(multimedia, isLarge = false) {
   if (!Array.isArray(multimedia) || multimedia.length === 0) return null;
-  
-  const preferred = ['superJumbo', 'jumbo', 'xlarge', 'large'];
-  let url = null;
 
-  for (const format of preferred) {
-    const found = multimedia.find((m) => m.format === format);
-    if (found) {
-      url = found.url;
-      break;
-    }
-  }
+  const format = isLarge ? 'Super Jumbo' : 'threeByTwoSmallAt2X';
+  const image = multimedia.find((m) => m.format === format) || multimedia[0];
 
-  // Fallback: prendi il primo disponibile se nessun formato preferito è stato trovato
-  if (!url) {
-    url = multimedia[0].url;
-  }
-
-  // Se l'URL è già assoluto (inizia con http), restituiscilo così com'è.
-  // Se è relativo, prefissalo con il dominio del NYT.
-  if (url.startsWith('http')) {
-    return url;
-  }
-  return `https://www.nytimes.com/${url}`;
+  // Un URL relativo va completato con il dominio del NYT.
+  return image.url.startsWith('http')
+    ? image.url
+    : `https://www.nytimes.com/${image.url}`;
 }
 
 /**

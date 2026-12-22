@@ -79,12 +79,20 @@ describe('Home', () => {
 });
 
 describe('Navigazione tra sezioni', () => {
+  it('una sezione inesistente mostra "pagina non trovata" senza chiamare l\'API', () => {
+    window.history.pushState({}, '', '/section/inesistente');
+    renderApp();
+
+    expect(screen.getByText(/Pagina non trovata/)).toBeInTheDocument();
+    expect(getTopStories).not.toHaveBeenCalled();
+  });
+
   it('cliccare la sezione già attiva non blocca la pagina in caricamento', async () => {
     getTopStories.mockResolvedValue(response('Notizia home'));
     renderApp();
     await screen.findByText('Notizia home');
 
-    clickSection('home');
+    clickSection('Home');
     await act(async () => {});
 
     expect(screen.getByText('Notizia home')).toBeInTheDocument();
@@ -103,8 +111,8 @@ describe('Navigazione tra sezioni', () => {
     renderApp();
     await screen.findByText('Notizia home');
 
-    clickSection('world');
-    clickSection('science');
+    clickSection('World');
+    clickSection('Science');
     await screen.findByText('Notizia science');
     await act(async () => resolveWorld());
 

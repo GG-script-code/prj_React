@@ -107,10 +107,6 @@
   padding-bottom: 1rem;
 }
 
-.compact .imageWrapper {
-  display: none;               /* Nessuna immagine in sidebar */
-}
-
 .compact .title {
   font-size: 1rem;
   line-height: 1.3;

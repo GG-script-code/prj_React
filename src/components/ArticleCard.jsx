@@ -1,5 +1,6 @@
 import styles from './ArticleCard.module.css';
 import { getBestImage, truncate } from '../utils/formatters';
+import { getSectionName } from '../utils/sections';
 
 /**
  * Card riutilizzabile per un articolo NYT.
@@ -8,8 +9,10 @@ import { getBestImage, truncate } from '../utils/formatters';
  * @param {string} variant  - 'hero' | 'default' | 'compact'
  */
 export default function ArticleCard({ article, variant = 'default' }) {
-  // getBestImage restituisce già l'URL completo (relativo o assoluto)
-  const imageUrl = getBestImage(article.multimedia);
+  const isHero = variant === 'hero';
+  // La variante compact mostra solo il testo
+  const imageUrl =
+    variant === 'compact' ? null : getBestImage(article.multimedia, isHero);
 
   return (
     <article className={`${styles.card} ${styles[variant]}`} lang="en">
@@ -19,21 +22,21 @@ export default function ArticleCard({ article, variant = 'default' }) {
             src={imageUrl}
             alt=""
             className={styles.image}
-            loading="lazy"
+            loading={isHero ? 'eager' : 'lazy'}
           />
         </div>
       )}
 
       <div className={styles.content}>
         {article.section && (
-          <span className={styles.section}>{article.section}</span>
+          <span className={styles.section}>{getSectionName(article.section)}</span>
         )}
 
-        <h2 className={styles.title}>
+        <h3 className={styles.title}>
           <a href={article.url} target="_blank" rel="noopener noreferrer">
             {article.title}
           </a>
-        </h2>
+        </h3>
 
         {article.abstract && variant !== 'compact' && (
           <p className={styles.abstract}>{truncate(article.abstract, 180)}</p>

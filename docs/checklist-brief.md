@@ -14,8 +14,8 @@ Stato al 22 dicembre 2026.
 | Bonus: React Hooks | `useState`, `useEffect`, `useReducer`, `useRef` e hook personalizzati | `src/context`, `src/hooks`, `src/pages` | — |
 | Bonus: Redux o Context API | Context API con `useReducer` | `src/context/NewsContext.jsx` | — |
 | Pianificazione e prototipo | Schema **ricostruito a posteriori** | `docs/prototipo-ricostruito.svg` | Nessun disegno originale trovato |
-| Presentazione PDF motivata | 11 pagine | `docs/presentazione.pdf` | Rilettura dell'autore |
-| Link a GitHub e al sito nel PDF | Pagine 1 e 11 | `docs/presentazione.pdf` | — |
-| Codice su GitHub | Commit locali pronti | `git log` | Push |
+| Presentazione PDF motivata | 12 pagine | `docs/presentazione.pdf` | Rilettura dell'autore |
+| Link a GitHub e al sito nel PDF | Pagine 1 e 12 | `docs/presentazione.pdf` | — |
+| Codice su GitHub | Repository pubblico | [prj_React](https://github.com/GG-script-code/prj_React) | — |
 | Sito online | Netlify | Sito raggiungibile | Pubblicare la versione aggiornata |
-| Scaricare da GitHub e provare | Prova riuscita da un clone locale | `npm ci`, test, lint, build e avvio | Ripetere dopo il push |
+| Scaricare da GitHub e provare | Prova riuscita da una copia pulita | `npm ci`, test, lint, build e avvio | Ripetere prima della consegna |

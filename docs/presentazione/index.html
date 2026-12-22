@@ -85,9 +85,28 @@ code{font:.88em Consolas,monospace;background:#f3f3f3;padding:1px 5px}
 <table><tr><th style="width:25%">Scelta</th><th style="width:43%">Perché</th><th>Compromesso</th></tr>
 <tr><td><b>Context API</b>, non Redux</td><td>Lo stato condiviso è piccolo: quattro valori e tre azioni</td><td>Con molti stati indipendenti, Redux sarebbe più adatto</td></tr>
 <tr><td><b>Richieste numerate</b></td><td>Se si cambia sezione in fretta, una risposta lenta non sostituisce quella giusta</td><td>La vecchia richiesta termina comunque in background</td></tr>
-<tr><td><b>Cache in memoria</b></td><td>Tornare a una sezione è immediato e si fanno meno chiamate all'API</td><td>Per notizie nuove bisogna ricaricare la pagina</td></tr>
+<tr><td><b>Cache in memoria</b></td><td>Tornare a una sezione è immediato e si fanno meno chiamate all'API</td><td>Per notizie nuove bisogna ricaricare la pagina; la ricerca non usa la cache</td></tr>
 <tr><td><b>CSS Modules</b></td><td>Gli stili di un componente non modificano gli altri</td><td>Un file CSS in più per componente</td></tr>
 <tr><td><b>"I più letti" facoltativo</b></td><td>Se la richiesta fallisce, il resto della home funziona</td><td>L'utente non vede un avviso</td></tr></table></section>
+
+<section class="s"><h2>Le tecnologie del corso, in pratica</h2><div class="c2" style="grid-template-columns:1.05fr 1fr">
+<table style="align-self:start"><tr><th>Strumento</th><th>A cosa serve qui</th></tr>
+<tr><td>React Router</td><td>Ogni pagina ha un indirizzo e si apre senza ricaricare il sito</td></tr>
+<tr><td>Axios</td><td>Indirizzo di base e attesa massima (8 secondi) definiti una volta sola</td></tr>
+<tr><td><code>useReducer</code></td><td>Aggiorna insieme sezione, articoli, caricamento ed errore</td></tr>
+<tr><td><code>useContext</code></td><td>Rende quello stato leggibile dalle pagine</td></tr>
+<tr><td><code>useEffect</code></td><td>Avvia la richiesta quando si apre una pagina o cambia sezione</td></tr>
+<tr><td><code>useState</code></td><td>Conserva dati locali, come il testo cercato</td></tr>
+<tr><td><code>useRef</code></td><td>Ricorda il numero dell'ultima richiesta senza ridisegnare la pagina</td></tr></table>
+<div><h3>Come si scarta una risposta vecchia</h3>
+<pre style="font:15px/1.5 Consolas,monospace;background:#f3f3f3;padding:14px;margin:10px 0 14px">const requestId = ++latestRequest.current;
+
+const { data } = await getTopStories(section);
+
+if (requestId !== latestRequest.current)
+  return;</pre>
+<p>Se l'utente apre World e subito dopo Science, World è la richiesta 1 e Science la 2. Quando arriva la risposta 1, l'ultima richiesta è ormai la 2: la risposta viene ignorata.</p>
+<p class="muted" style="margin-top:10px">Estratto semplificato da <code>NewsContext.jsx</code>. Lo stesso controllo vale per gli errori.</p></div></div></section>
 
 <section class="s"><h2>Test e verifiche</h2><div class="c2">
 <div><h3>22 test automatici superati</h3><ul style="margin-top:10px"><li><b>Ricerca:</b> invio, risultati, dati mancanti, "Riprova"</li><li><b>Navigazione:</b> clic sulla sezione attiva e cambi rapidi</li><li><b>Home:</b> più letti, anche in caso di errore, ed esclusione delle promozioni</li><li><b>Stato, card e cache</b></li></ul><p class="muted">Le risposte dell'API sono simulate: i test non dipendono dalla rete.</p></div>

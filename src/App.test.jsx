@@ -22,14 +22,34 @@ function renderApp() {
   );
 }
 
-describe('Navigazione tra sezioni', () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
-    window.scrollTo = vi.fn(); // non implementato in jsdom
-    window.history.pushState({}, '', '/');
-    getMostPopular.mockResolvedValue({ data: { results: [] } });
+beforeEach(() => {
+  vi.resetAllMocks();
+  window.scrollTo = vi.fn(); // non implementato in jsdom
+  window.history.pushState({}, '', '/');
+  getMostPopular.mockResolvedValue({ data: { results: [] } });
+});
+
+describe('Home', () => {
+  it('mostra gli articoli e la classifica dei più letti', async () => {
+    getTopStories.mockResolvedValue(response('Notizia home'));
+    getMostPopular.mockResolvedValue(response('Articolo popolare'));
+    renderApp();
+
+    expect(await screen.findByText('Notizia home')).toBeInTheDocument();
+    expect(await screen.findByText('Articolo popolare')).toBeInTheDocument();
   });
 
+  it('funziona anche se i più letti non sono disponibili', async () => {
+    getTopStories.mockResolvedValue(response('Notizia home'));
+    getMostPopular.mockRejectedValue(new Error('429'));
+    renderApp();
+
+    expect(await screen.findByText('Notizia home')).toBeInTheDocument();
+    expect(screen.queryByText('I più letti')).not.toBeInTheDocument();
+  });
+});
+
+describe('Navigazione tra sezioni', () => {
   it('cliccare la sezione già attiva non blocca la pagina in caricamento', async () => {
     getTopStories.mockResolvedValue(response('Notizia home'));
     renderApp();

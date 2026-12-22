@@ -30,7 +30,8 @@
     grid-column: span 12;
     border-left: none;
     padding-left: 0;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
   }
   .cardCol { grid-column: span 6; }
 }
@@ -47,6 +48,6 @@
     grid-column: span 1;
   }
   .sideCol {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 }

@@ -1,0 +1,13 @@
+.footer {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding: 1.5rem 2rem 2rem;
+  border-top: 4px double #121212;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+}
+
+.footer a {
+  text-decoration: underline;
+}

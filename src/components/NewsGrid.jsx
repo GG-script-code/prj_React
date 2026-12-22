@@ -1,12 +1,15 @@
 import styles from './NewsGrid.module.css';
 import ArticleCard from './ArticleCard';
 
+// Articoli mostrati dalla griglia: 1 principale + 4 laterali + 6 card
+export const GRID_SIZE = 11;
+
 export default function NewsGrid({ articles }) {
   if (!articles || articles.length === 0) return null;
 
   const [hero, ...rest] = articles;
-  const secondary = rest.slice(0, 2);
-  const remaining = rest.slice(2, 8);
+  const secondary = rest.slice(0, 4);
+  const remaining = rest.slice(4, GRID_SIZE - 1);
 
   return (
     <div className={styles.grid}>

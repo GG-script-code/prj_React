@@ -1,94 +1,85 @@
 # NYT News Reader
 
-A React single-page application that reimagines The New York Times home page: live news from the NYT Top Stories API, section-based routing, article search, and a responsive editorial layout.
+Applicazione React che reinterpreta la home page del New York Times con notizie reali: sezioni, articoli più letti, ricerca e layout editoriale responsive.
 
 > **Progetto d'esame** — Full Stack Development e AI, React. Autore: Giuseppe (GG-script-code).
 
----
+**Demo:** [nyt-news-reader-react.netlify.app](https://nyt-news-reader-react.netlify.app/)
 
-## Live demo
+## Funzionalità
 
-🔗 [https://nyt-news-reader-react.netlify.app/](https://nyt-news-reader-react.netlify.app/) 
+- **Home editoriale:** testata con data, notizia principale, colonna laterale, griglia di articoli, "Altre notizie" e "I più letti"
+- **Sezioni:** World, Technology, Science e Arts
+- **Ricerca** negli articoli del New York Times
+- **Stati dell'API:** caricamento, errore con "Riprova", nessun risultato, successo
+- **Design responsive** per telefono, tablet e desktop
 
-## Features
-
-- **Home editoriale**: hero + sidebar + griglia a 12 colonne ispirata al NYT
-- **Navigazione per sezioni**: `world`, `technology`, `science`, `arts` con React Router
-- **Ricerca articoli**: form controllato, risultati su griglia, gestione no-results
-- **Stati API completi**: loading (skeleton shimmer), error (con retry), success, no-data
-- **Design responsive**: da mobile (1 colonna) a desktop (12 colonne) senza rotture
-- **Test automatici**: 16 test su componente, custom hook e stato globale
-
-## Stack
+## Tecnologie
 
 | Tecnologia | Ruolo |
-|-----------|-------|
-| **React 19** + Vite | UI e build |
-| **React Router 7** | Routing client-side (`/`, `/section/:section`, `/search`) |
-| **Axios** | HTTP client con istanza centralizzata e timeout |
-| **Context API + `useReducer`** | Stato globale (sezione, articoli, loading, error) |
-| **CSS Modules** | Styling isolato per componente |
-| **Vitest + Testing Library** | Test automatici |
+|---|---|
+| **React 19** e Vite | Interfaccia e build |
+| **React Router 7** | Pagine `/`, `/section/:section` e `/search` |
+| **Axios** | Richieste HTTP |
+| **Context API e `useReducer`** | Stato globale delle notizie |
+| **CSS Modules** | Stili isolati per componente |
+| **Vitest e Testing Library** | Test automatici |
 
-## Scelte architetturali
+## Scelte tecniche
 
-- **Context API invece di Redux**: lo stato dell'app è semplice (sezione, articoli, stati API) e `useReducer` offre transizioni esplicite (`SET_SECTION`, `FETCH_START`, `FETCH_SUCCESS`, `FETCH_ERROR`) senza il boilerplate di Redux.
-- **Custom hook `useTopStories`**: incapsula la logica di fetching e i quattro stati API, riutilizzabile e testabile in isolamento.
-- **Race condition gestita**: ogni `useEffect` di fetch usa un flag `cancelled` nel cleanup, così cambiando sezione rapidamente non si sovrascrive lo stato con risposte obsolete.
-- **Immagini con `alt=""`**: le immagini degli articoli sono decorative rispetto al titolo (che è già testo), scelta di accessibilità coerente con le linee guida WCAG.
-- **Skeleton loader con shimmer**: performance percepita migliore rispetto a uno spinner generico, allineata alle testate professionali.
+- **Context API invece di Redux:** lo stato globale è piccolo (sezione, articoli, caricamento, errore). Tre azioni bastano a descriverlo: `SET_SECTION`, `FETCH_SUCCESS` e `FETCH_ERROR`.
+- **Risposte in ritardo ignorate:** ogni richiesta ha un numero. Se l'utente cambia sezione, le risposte delle richieste precedenti vengono scartate.
+- **Cache in memoria:** sezioni e articoli più letti vengono richiesti una sola volta, fino al ricaricamento della pagina. Riduce le chiamate all'API, che ha un limite di richieste.
+- **Un solo formato per gli articoli:** i risultati della ricerca hanno una struttura diversa e vengono convertiti in quella di Top Stories, così `ArticleCard` serve entrambi.
+- **"I più letti" è secondario:** se la richiesta fallisce, il blocco non compare e la home continua a funzionare.
+- **Immagini con `alt=""`:** accompagnano il titolo, che contiene già l'informazione.
 
-## Setup locale
+## Avvio in locale
+
+Serve Node.js con npm.
 
 ```bash
-# 1. Clona
-git clone https://github.com/GG-script-code/nyt-news-reader-react.git
-cd nyt-news-reader-react
-
-# 2. Installa
+git clone https://github.com/GG-script-code/prj_React.git
+cd prj_React
 npm install
-
-# 3. Configura la chiave API
 cp .env.example .env
-# Apri .env e inserisci la tua chiave NYT (https://developer.nytimes.com/get-started)
+```
 
-# 4. Avvia
-npm run dev        # http://localhost:5173
-npm run test       # 16 test automatici
-npm run build      # build di produzione
+Inserisci in `.env` la tua chiave, ottenuta da [developer.nytimes.com](https://developer.nytimes.com/get-started), poi:
 
-## Struttura del progetto
+```bash
+npm run dev      # http://localhost:5173
+npm run test     # test automatici
+npm run lint     # controllo del codice
+npm run build    # build di produzione
+```
+
+## Struttura
 
 ```text
 src/
-├── components/    # Navbar, ArticleCard, NewsGrid, Loader, ErrorState, ScrollToTop
+├── components/    # Header, Navbar, NewsGrid, ArticleCard, MostPopular, Loader, ErrorState, Footer, ScrollToTop
 ├── pages/         # HomePage, SectionPage, SearchPage
-├── context/       # NewsContext (state + fetchSection)
-├── services/      # nytApi (istanza Axios + endpoint)
-├── hooks/         # useTopStories, useDocumentTitle
-├── styles/        # (riservato a fogli globali, se necessari)
-├── utils/         # formatters (date, truncate, getBestImage)
-└── __tests__/     # (co-locati accanto ai file, es. ArticleCard.test.jsx)
+├── context/       # NewsContext: stato globale e caricamento delle sezioni
+├── services/      # nytApi: istanza Axios, endpoint e cache
+├── hooks/         # useDocumentTitle
+└── utils/         # formatters: date, testi, immagini, conversione degli articoli
 ```
 
-## API
+I test si trovano accanto ai file che verificano.
 
-I dati provengono da **The New York Times Developer Network**:
+## API utilizzate
 
-- **Top Stories:** `GET /svc/topstories/v2/{section}.json`
-- **Most Popular:** `GET /svc/mostpopular/v2/viewed/{period}.json` (predisposto)
-- **Article Search:** `GET /svc/search/v2/articlesearch.json`
+- **Top Stories:** `/topstories/v2/{section}.json`
+- **Most Popular:** `/mostpopular/v2/viewed/7.json`
+- **Article Search:** `/search/v2/articlesearch.json`
+
+## Limiti noti
+
+- La chiave API è visibile nel browser, perché l'app non ha un server. Per un prodotto reale servirebbe un backend che la protegga.
+- La ricerca mostra solo la prima pagina di risultati.
+- Per vedere nuove notizie in una sezione già aperta bisogna ricaricare la pagina.
 
 ## Licenza
 
-Progetto didattico. I contenuti editoriali sono © The New York Times Company.
-
----
-
-### 6.6 — Verifica finale e commit
-
-Riavvia il server:
-
-```powershell
-npm run dev
-```
+Progetto didattico, non affiliato a The New York Times. I contenuti editoriali sono © The New York Times Company.

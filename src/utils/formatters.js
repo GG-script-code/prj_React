@@ -53,3 +53,19 @@ export function getBestImage(multimedia) {
   }
   return `https://www.nytimes.com/${url}`;
 }
+
+/**
+ * Converte un risultato di Article Search nel formato di Top Stories,
+ * così ArticleCard può mostrare entrambi senza conoscere la differenza.
+ */
+export function normalizeSearchArticle(doc) {
+  const image = doc.multimedia?.default;
+  return {
+    title: doc.headline?.main,
+    url: doc.web_url,
+    abstract: doc.abstract,
+    byline: doc.byline?.original,
+    section: doc.section_name,
+    multimedia: image?.url ? [image] : [],
+  };
+}

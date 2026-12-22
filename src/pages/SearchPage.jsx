@@ -4,6 +4,7 @@ import NewsGrid from '../components/NewsGrid';
 import Loader from '../components/Loader';
 import ErrorState from '../components/ErrorState';
 import useDocumentTitle from '../hooks/useDocumentTitle';
+import { normalizeSearchArticle } from '../utils/formatters';
 
 export default function SearchPage() {
   useDocumentTitle('Cerca');
@@ -26,7 +27,7 @@ export default function SearchPage() {
 
     try {
       const { data } = await searchArticles(trimmed);
-      setResults(data.response?.docs || []);
+      setResults((data.response?.docs || []).map(normalizeSearchArticle));
     } catch (err) {
       const message =
         err.response?.data?.message || 'Ricerca fallita. Riprova.';

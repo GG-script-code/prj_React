@@ -1,5 +1,6 @@
 import { createContext, useContext, useReducer, useCallback, useRef } from 'react';
 import { getTopStories } from '../services/nytApi';
+import { isArticle } from '../utils/formatters';
 
 const NewsContext = createContext(null);
 
@@ -38,7 +39,7 @@ export function NewsProvider({ children }) {
     try {
       const { data } = await getTopStories(section);
       if (requestId !== latestRequest.current) return;
-      dispatch({ type: 'FETCH_SUCCESS', payload: data.results || [] });
+      dispatch({ type: 'FETCH_SUCCESS', payload: (data.results || []).filter(isArticle) });
     } catch (err) {
       if (requestId !== latestRequest.current) return;
       const message =

@@ -55,6 +55,14 @@ export function getBestImage(multimedia) {
 }
 
 /**
+ * Top Stories include anche elementi promozionali senza titolo o con url
+ * vuoto o "null": non sono articoli apribili, quindi vanno esclusi.
+ */
+export function isArticle({ title, url }) {
+  return Boolean(title) && Boolean(url?.startsWith('http'));
+}
+
+/**
  * Converte un risultato di Article Search nel formato di Top Stories,
  * così ArticleCard può mostrare entrambi senza conoscere la differenza.
  */

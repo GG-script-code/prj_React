@@ -10,7 +10,9 @@ vi.mock('./services/nytApi', () => ({
   searchArticles: vi.fn(),
 }));
 
-const response = (title) => ({ data: { results: [{ title, url: title }] } });
+const response = (title) => ({
+  data: { results: [{ title, url: 'https://www.nytimes.com/a.html' }] },
+});
 const clickSection = (name) =>
   fireEvent.click(screen.getByRole('link', { name }));
 
@@ -37,6 +39,23 @@ describe('Home', () => {
 
     expect(await screen.findByText('Notizia home')).toBeInTheDocument();
     expect(await screen.findByText('Articolo popolare')).toBeInTheDocument();
+  });
+
+  it('esclude gli elementi promozionali senza titolo o link valido', async () => {
+    const { data } = response('Notizia home');
+    getTopStories.mockResolvedValue({
+      data: {
+        results: [
+          { title: 'Iscriviti alla newsletter', url: 'null' },
+          { title: '', url: '' },
+          ...data.results,
+        ],
+      },
+    });
+    renderApp();
+
+    expect(await screen.findByText('Notizia home')).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(1);
   });
 
   it('funziona anche se i più letti non sono disponibili', async () => {

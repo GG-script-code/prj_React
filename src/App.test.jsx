@@ -58,6 +58,16 @@ describe('Home', () => {
     expect(screen.getAllByRole('article')).toHaveLength(1);
   });
 
+  it('spiega cosa fare quando si supera il limite di richieste', async () => {
+    getTopStories.mockRejectedValue({
+      response: { status: 429, data: { fault: { faultstring: 'Quota' } } },
+    });
+    renderApp();
+
+    expect(await screen.findByText(/Attendi un minuto/)).toBeInTheDocument();
+    expect(screen.queryByText('Quota')).not.toBeInTheDocument();
+  });
+
   it('funziona anche se i più letti non sono disponibili', async () => {
     getTopStories.mockResolvedValue(response('Notizia home'));
     getMostPopular.mockRejectedValue(new Error('429'));

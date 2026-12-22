@@ -5,6 +5,7 @@ import Loader from '../components/Loader';
 import ErrorState from '../components/ErrorState';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { normalizeSearchArticle } from '../utils/formatters';
+import { getErrorMessage } from '../utils/errors';
 
 export default function SearchPage() {
   useDocumentTitle('Cerca');
@@ -30,9 +31,7 @@ export default function SearchPage() {
       const { data } = await searchArticles(term);
       setResults((data.response?.docs || []).map(normalizeSearchArticle));
     } catch (err) {
-      const message =
-        err.response?.data?.message || 'Ricerca fallita. Riprova.';
-      setError(message);
+      setError(getErrorMessage(err, 'Ricerca fallita. Riprova.'));
       setResults([]);
     } finally {
       setLoading(false);

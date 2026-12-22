@@ -1,6 +1,7 @@
 import { createContext, useContext, useReducer, useCallback, useRef } from 'react';
 import { getTopStories } from '../services/nytApi';
 import { isArticle } from '../utils/formatters';
+import { getErrorMessage } from '../utils/errors';
 
 const NewsContext = createContext(null);
 
@@ -42,11 +43,10 @@ export function NewsProvider({ children }) {
       dispatch({ type: 'FETCH_SUCCESS', payload: (data.results || []).filter(isArticle) });
     } catch (err) {
       if (requestId !== latestRequest.current) return;
-      const message =
-        err.response?.data?.message ||
-        err.response?.data?.fault?.faultstring ||
-        'Errore nel caricamento delle notizie.';
-      dispatch({ type: 'FETCH_ERROR', payload: message });
+      dispatch({
+        type: 'FETCH_ERROR',
+        payload: getErrorMessage(err, 'Errore nel caricamento delle notizie.'),
+      });
     }
   }, []);
 

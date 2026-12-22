@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer, useCallback } from 'react';
+import { createContext, useContext, useReducer, useCallback, useRef } from 'react';
 import { getTopStories } from '../services/nytApi';
 
 const NewsContext = createContext(null);
@@ -25,17 +25,22 @@ function newsReducer(state, action) {
 
 export function NewsProvider({ children }) {
   const [state, dispatch] = useReducer(newsReducer, initialState);
+  // Numero dell'ultima richiesta: le risposte di richieste precedenti si ignorano.
+  const latestRequest = useRef(0);
 
   /**
    * Unico punto che avvia un caricamento: imposta la sezione e recupera gli articoli.
    * Esposta nel Context per consentire retry puliti da qualsiasi componente.
    */
   const fetchSection = useCallback(async (section) => {
+    const requestId = ++latestRequest.current;
     dispatch({ type: 'SET_SECTION', payload: section });
     try {
       const { data } = await getTopStories(section);
+      if (requestId !== latestRequest.current) return;
       dispatch({ type: 'FETCH_SUCCESS', payload: data.results || [] });
     } catch (err) {
+      if (requestId !== latestRequest.current) return;
       const message =
         err.response?.data?.message ||
         err.response?.data?.fault?.faultstring ||

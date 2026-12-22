@@ -23,14 +23,32 @@ if (!API_KEY) {
 }
 
 /**
+ * GET con cache in memoria: ogni indirizzo viene richiesto una sola volta fino
+ * al ricaricamento della pagina, per restare nei limiti di richieste del NYT.
+ * Le richieste fallite vengono rimosse, così "Riprova" ne avvia una nuova.
+ */
+const cache = new Map();
+
+function getCached(path) {
+  if (!cache.has(path)) {
+    const request = api
+      .get(path, { params: { 'api-key': API_KEY } })
+      .catch((err) => {
+        cache.delete(path);
+        throw err;
+      });
+    cache.set(path, request);
+  }
+  return cache.get(path);
+}
+
+/**
  * Top Stories per sezione.
  * Endpoint: GET /topstories/v2/{section}.json
  * Sezioni valide: home, world, technology, science, arts, sports, business, ...
  */
 export const getTopStories = (section = 'home') =>
-  api.get(`/topstories/v2/${section}.json`, {
-    params: { 'api-key': API_KEY },
-  });
+  getCached(`/topstories/v2/${section}.json`);
 
 /**
  * Most Popular (più letti degli ultimi N giorni).
@@ -38,14 +56,12 @@ export const getTopStories = (section = 'home') =>
  * period: 1, 7 o 30 (giorni)
  */
 export const getMostPopular = (period = 7) =>
-  api.get(`/mostpopular/v2/viewed/${period}.json`, {
-    params: { 'api-key': API_KEY },
-  });
+  getCached(`/mostpopular/v2/viewed/${period}.json`);
 
 /**
  * Ricerca articoli.
  * Endpoint: GET /search/v2/articlesearch.json
- * Usata nella SearchPage (Fase 5).
+ * Usata nella SearchPage, senza cache.
  */
 export const searchArticles = (query, page = 0) =>
   api.get('/search/v2/articlesearch.json', {

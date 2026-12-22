@@ -12,7 +12,7 @@ export default function ArticleCard({ article, variant = 'default' }) {
   const imageUrl = getBestImage(article.multimedia);
 
   return (
-    <article className={`${styles.card} ${styles[variant]}`}>
+    <article className={`${styles.card} ${styles[variant]}`} lang="en">
       {imageUrl && (
         <div className={styles.imageWrapper}>
           <img

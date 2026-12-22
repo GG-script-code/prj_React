@@ -15,16 +15,14 @@ export default function Loader() {
         <div className={styles.text} />
       </div>
 
-      {/* Sidebar: 2 elementi compatti */}
-      <div className={styles.side}>
-        <div className={`${styles.skeleton} ${styles.compact}`}>
-          <div className={styles.titleShort} />
-          <div className={styles.text} />
-        </div>
-        <div className={`${styles.skeleton} ${styles.compact}`}>
-          <div className={styles.titleShort} />
-          <div className={styles.text} />
-        </div>
+      {/* Sidebar: 4 elementi compatti */}
+      <div className={`${styles.skeleton} ${styles.side}`}>
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className={styles.skeleton}>
+            <div className={styles.titleShort} />
+            <div className={styles.text} />
+          </div>
+        ))}
       </div>
 
       {/* Card: 3 elementi */}

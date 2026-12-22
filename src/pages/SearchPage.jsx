@@ -13,20 +13,21 @@ export default function SearchPage() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [hasSearched, setHasSearched] = useState(false);
+  const [searchedTerm, setSearchedTerm] = useState('');
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault(); // previene il reload della pagina
-
     const trimmed = query.trim();
-    if (!trimmed) return;
+    if (trimmed) runSearch(trimmed);
+  }
 
+  async function runSearch(term) {
     setLoading(true);
     setError(null);
-    setHasSearched(true);
+    setSearchedTerm(term);
 
     try {
-      const { data } = await searchArticles(trimmed);
+      const { data } = await searchArticles(term);
       setResults((data.response?.docs || []).map(normalizeSearchArticle));
     } catch (err) {
       const message =
@@ -50,7 +51,8 @@ export default function SearchPage() {
         }}
       >
         <input
-          type="text"
+          type="search"
+          aria-label="Cerca articoli"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cerca articoli (es. climate, election...)"
@@ -83,11 +85,13 @@ export default function SearchPage() {
 
       {loading && <Loader />}
 
-      {error && <ErrorState message={error} />}
+      {!loading && error && (
+        <ErrorState message={error} onRetry={() => runSearch(searchedTerm)} />
+      )}
 
-      {!loading && !error && hasSearched && results.length === 0 && (
+      {!loading && !error && searchedTerm && results.length === 0 && (
         <p style={{ textAlign: 'center', color: '#666', margin: '2rem 0' }}>
-          Nessun risultato per “{query}”.
+          Nessun risultato per “{searchedTerm}”.
         </p>
       )}
 

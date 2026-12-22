@@ -6,7 +6,7 @@ import { searchArticles } from '../services/nytApi';
 vi.mock('../services/nytApi', () => ({ searchArticles: vi.fn() }));
 
 function search(text) {
-  fireEvent.change(screen.getByRole('textbox'), { target: { value: text } });
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: text } });
   fireEvent.click(screen.getByRole('button', { name: 'Cerca' }));
 }
 
@@ -63,5 +63,18 @@ describe('SearchPage', () => {
 
     expect(await screen.findByText('Climate headline')).toBeInTheDocument();
     expect(document.querySelector('img')).toBeNull();
+  });
+
+  it('dopo un errore "Riprova" ripete la stessa ricerca', async () => {
+    searchArticles
+      .mockRejectedValueOnce(new Error('rete'))
+      .mockResolvedValueOnce({ data: { response: { docs: [searchDoc] } } });
+    render(<SearchPage />);
+
+    search('climate');
+    fireEvent.click(await screen.findByRole('button', { name: 'Riprova' }));
+
+    expect(await screen.findByText('Climate headline')).toBeInTheDocument();
+    expect(searchArticles).toHaveBeenLastCalledWith('climate');
   });
 });

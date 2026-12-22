@@ -5,7 +5,7 @@ const SECTIONS = ['home', 'world', 'technology', 'science', 'arts'];
 
 export default function Navbar() {
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} aria-label="Sezioni">
       {SECTIONS.map((s) => (
         <NavLink
           key={s}

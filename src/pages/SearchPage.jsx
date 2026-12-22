@@ -6,6 +6,8 @@ import ErrorState from '../components/ErrorState';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function SearchPage() {
+  useDocumentTitle('Cerca');
+
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -14,8 +16,6 @@ export default function SearchPage() {
 
   async function handleSubmit(e) {
     e.preventDefault(); // previene il reload della pagina
-
-    useDocumentTitle('Cerca');
 
     const trimmed = query.trim();
     if (!trimmed) return;

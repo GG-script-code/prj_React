@@ -40,7 +40,7 @@ Applicazione React che reinterpreta la home page del New York Times con notizie 
 
 ## Avvio in locale
 
-Serve Node.js con npm.
+Serve Node.js con npm: versione 22.22.2 o successiva della serie 22, 24.15 o successiva della serie 24, oppure 26.
 
 ```bash
 git clone https://github.com/GG-script-code/prj_React.git
@@ -87,10 +87,14 @@ src/
 ├── context/       # NewsContext: stato globale e caricamento delle sezioni
 ├── services/      # nytApi: istanza Axios, endpoint e cache
 ├── hooks/         # useDocumentTitle
-└── utils/         # formatters: date, testi, immagini, conversione degli articoli
+└── utils/         # formatters: date, testi, immagini, conversione degli articoli; errors: messaggi di errore
 ```
 
 `docs/` contiene la presentazione, la checklist del brief e un prototipo ricostruito a posteriori.
+
+## Pubblicazione
+
+Il sito è su Netlify. `netlify.toml` definisce comando di build, cartella e versione di Node; `public/_redirects` permette di aprire direttamente indirizzi come `/section/world`. La variabile `VITE_NYT_API_KEY` va impostata nel pannello di Netlify.
 
 ## API utilizzate
 

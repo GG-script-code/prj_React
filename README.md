@@ -35,6 +35,7 @@ Applicazione React che reinterpreta la home page del New York Times con notizie 
 - **Risposte in ritardo ignorate:** ogni richiesta ha un numero. Se l'utente cambia sezione, le risposte delle richieste precedenti vengono scartate.
 - **Cache in memoria:** sezioni e articoli più letti vengono richiesti una sola volta, fino al ricaricamento della pagina. Riduce le chiamate all'API, che ha un limite di richieste.
 - **Un solo formato per gli articoli:** i risultati della ricerca hanno una struttura diversa e vengono convertiti in quella di Top Stories, così `ArticleCard` serve entrambi.
+- **Immagini proporzionate:** le card scaricano il formato da 600 px, solo la notizia principale quello da 2048 px.
 - **"I più letti" è secondario:** se la richiesta fallisce, il blocco non compare e la home continua a funzionare.
 - **Immagini con `alt=""`:** accompagnano il titolo, che contiene già l'informazione.
 
@@ -82,15 +83,15 @@ La pagina chiede una sezione a `NewsContext`, che avvia la richiesta tramite `ny
 
 ```text
 src/
-├── components/    # Header, Navbar, NewsGrid, ArticleCard, MostPopular, Loader, ErrorState, Footer, ScrollToTop
-├── pages/         # HomePage, SectionPage, SearchPage
+├── components/    # Header, Navbar, NewsGrid, ArticleCard, MostPopular, Loader, ErrorState, Footer e altri
+├── pages/         # HomePage, SectionPage, SearchPage, NotFoundPage
 ├── context/       # NewsContext: stato globale e caricamento delle sezioni
 ├── services/      # nytApi: istanza Axios, endpoint e cache
 ├── hooks/         # useDocumentTitle
-└── utils/         # formatters: date, testi, immagini, conversione degli articoli; errors: messaggi di errore
+└── utils/         # formatters: date, testi, immagini, conversione degli articoli; errors: messaggi; sections: elenco delle sezioni
 ```
 
-`docs/` contiene la presentazione, la checklist del brief e un prototipo ricostruito a posteriori.
+`docs/` contiene la presentazione, le [domande e risposte sulle scelte tecniche](docs/domande-tecniche.md), la checklist del brief e un prototipo ricostruito a posteriori.
 
 ## Pubblicazione
 

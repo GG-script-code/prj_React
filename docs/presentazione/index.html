@@ -79,7 +79,7 @@ code{font:.88em Consolas,monospace;background:#f3f3f3;padding:1px 5px}
 <tr><td>Article Search</td><td><code>/search/v2/articlesearch.json</code></td><td>Ricerca</td></tr></table>
 <div class="c2"><div><h3>Due formati, una sola card</h3><p>La ricerca usa nomi diversi da Top Stories. Una funzione converte i risultati prima di mostrarli:</p>
 <table style="margin-top:6px"><tr><td><code>headline.main</code></td><td><code>title</code></td></tr><tr><td><code>web_url</code></td><td><code>url</code></td></tr><tr><td><code>byline.original</code></td><td><code>byline</code></td></tr></table></div>
-<div><h3>Dati reali, casi reali</h3><ul><li>Alcuni elementi di Top Stories sono promozioni senza titolo o link valido: vengono esclusi.</li><li>Se manca l'immagine, la card mostra solo il testo.</li><li>Se si supera il limite di richieste, un messaggio invita ad attendere un minuto.</li><li>La chiave si legge da <code>.env</code>, che Git ignora.</li></ul></div></div></section>
+<div><h3>Dati reali, casi reali</h3><ul><li>Alcuni elementi di Top Stories sono promozioni senza titolo o link valido: vengono esclusi.</li><li>Se manca l'immagine, la card mostra solo il testo.</li><li>Se si supera il limite di richieste, un messaggio invita ad attendere un minuto.</li><li>Le card scaricano immagini da 600 px; solo la notizia principale usa quella da 2048 px.</li><li>La chiave si legge da <code>.env</code>, che Git ignora.</li></ul></div></div></section>
 
 <section class="s"><h2>Scelte tecniche e motivazioni</h2>
 <table><tr><th style="width:25%">Scelta</th><th style="width:43%">Perché</th><th>Compromesso</th></tr>
@@ -109,8 +109,8 @@ if (requestId !== latestRequest.current)
 <p class="muted" style="margin-top:10px">Estratto semplificato da <code>NewsContext.jsx</code>. Lo stesso controllo vale per gli errori.</p></div></div></section>
 
 <section class="s"><h2>Test e verifiche</h2><div class="c2">
-<div><h3>23 test automatici superati</h3><ul style="margin-top:10px"><li><b>Ricerca:</b> invio, risultati, dati mancanti, "Riprova"</li><li><b>Navigazione:</b> clic sulla sezione attiva e cambi rapidi</li><li><b>Home:</b> più letti, anche in caso di errore, ed esclusione delle promozioni</li><li><b>Stato, card e cache</b></li></ul><p class="muted">Le risposte dell'API sono simulate: i test non dipendono dalla rete.</p></div>
-<div><h3>Altre verifiche, 22 dicembre 2026</h3><ul style="margin-top:10px"><li>Installazione da una copia pulita con <code>npm ci</code></li><li>Avvio in sviluppo e build di produzione riusciti</li><li>Nessun errore di lint</li><li>Home, Science e ricerca provate con dati reali</li></ul></div></div>
+<div><h3>25 test automatici superati</h3><ul style="margin-top:10px"><li><b>Ricerca:</b> invio, risultati, dati mancanti, "Riprova"</li><li><b>Navigazione:</b> clic sulla sezione attiva, cambi rapidi, sezione inesistente</li><li><b>Home:</b> più letti, anche in caso di errore, ed esclusione delle promozioni</li><li><b>Stato, card, immagini e cache</b></li></ul><p class="muted">Le risposte dell'API sono simulate: i test non dipendono dalla rete.</p></div>
+<div><h3>Altre verifiche, 22 dicembre 2026</h3><ul style="margin-top:10px"><li>Installazione da una copia pulita con <code>npm ci</code></li><li>Avvio in sviluppo e build di produzione riusciti</li><li>Nessun errore di lint</li><li>Home, sezioni e ricerca provate nel browser con dati reali</li></ul></div></div>
 <div class="note"><b>Un esempio di problema risolto.</b> Cliccando la sezione già aperta, la pagina restava in caricamento per sempre: il clic segnalava un'attesa, ma non partiva nessuna richiesta. Ora il caricamento inizia solo insieme alla richiesta, e un test controlla che il problema non ritorni.</div></section>
 
 <section class="s"><h2>Limiti e possibili miglioramenti</h2>
